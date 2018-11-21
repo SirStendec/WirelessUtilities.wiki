@@ -64,7 +64,7 @@ Unblock the recipe with the given input.
 | energy  | Integer (Optional) |    8000 | 50000                  |
 | ticks   | Integer (Optional) |     200 | 1000                   |
 
-Adds a new item charging recipe for chargers with Inventory Augments.
+Adds a new recipe for condensers with Inventory Augments.
 The ticks given are not game ticks. Each machine adds multiple
 crafting ticks per tick, based on its level. This allows machines to
 easily recipes faster at a fractional rate rather than just doubling.
@@ -110,7 +110,7 @@ Unblock the recipe with the given input.
 
 `mods.wirelessutils.levels.clear();`
 
-Remove all existing levels from Charging Utils. Note: You *MUST* add
+Remove all existing levels from Wireless Utilities. Note: You *MUST* add
 new levels, otherwise the mod will not work correctly.
 
 ### Size
