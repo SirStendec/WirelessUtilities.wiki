@@ -216,3 +216,32 @@ SPEED will make the pearl pass through blocks, with speed multiplied by the prov
 | input   | IItemStack         |         | `<minecraft:iron_ore>` |
 
 Remove a reaction for a given block. The input item stack MUST have an associated block.
+
+## Fluid Colors
+
+Fluid colors are used for rendering the fluid in the bucket of an
+Auxiliary Condenser Augment as well as the grate on the front of a
+Condenser block.
+
+### Clear Colors
+
+`mods.wirelessutils.fluid_colors.clear();`
+
+Clear the fluid color map.
+
+### Add Color
+
+`mods.wirelessutils.fluid_colors.add(fluid, color);`
+
+| Name    | Type               | Allows        | Examples           |
+|---------|--------------------|---------------|--------------------|
+| fluid   | ILiquidStack       |               | `<liquid:xpjuice>` |
+| color   | Integer            | 0 to 0xFFFFFF | 0x00FF00           |
+
+Adds a color override for the given fluid.
+
+### Remove Color
+
+`mods.wirelessutils.fluid_colors.remove(fluid);`
+
+Remove a color override for the given fluid.
