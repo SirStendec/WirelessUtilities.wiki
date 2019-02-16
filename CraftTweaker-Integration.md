@@ -244,4 +244,8 @@ Adds a color override for the given fluid.
 
 `mods.wirelessutils.fluid_colors.remove(fluid);`
 
+| Name    | Type               | Allows        | Examples           |
+|---------|--------------------|---------------|--------------------|
+| fluid   | ILiquidStack       |               | `<liquid:xpjuice>` |
+
 Remove a color override for the given fluid.
