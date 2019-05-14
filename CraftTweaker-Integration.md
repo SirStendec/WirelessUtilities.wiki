@@ -183,7 +183,6 @@ Create a new Level and return it.
 | budgetPerTick          | Integer | MAX_INT  | The amount of budget each desublimator of this level should accumulate per tick.
 | maxBudget              | Integer | MAX_INT  | The maximum amount of budget a desublimator should be able to have stored at once.
 | costPerItem            | Integer | MAX_INT  | The amount of budget it costs a desublimator to transfer a single item.
-| 
 | index                  | Integer |          | Read Only. The current index of this level. |
 
 ## Pearl Reactions
