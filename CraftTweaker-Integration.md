@@ -141,7 +141,7 @@ Remove the level at the given index.
 
 ### Add Level
 
-`val level = mods.wirelessutils.levels.add(name, augmentSlots, rarity, color, maxTransfer, maxCapacity, craftingTPT);`
+`val level = mods.wirelessutils.levels.add(name, augmentSlots, rarity, color, maxChargerTransfer, maxChargerCapacity, craftingTPT, baseEnergyPerOperation, maxEnergyCapacity, maxCondenserTransfer, maxCondenserCapacity, budgetPerTick, maxBudget, costPerItem, worldTickRate);`
 
 | Name                   | Type               | Default | Examples              |
 |------------------------|--------------------|---------|-----------------------|
@@ -156,7 +156,10 @@ Remove the level at the given index.
 | maxEnergyCapacity      | Long (Optional)    | 0       | 10000                 |
 | maxCondenserTransfer   | Integer (Optional) | 0       | 250                   |
 | maxCondenserCapacity   | Integer (Optional) | 0       | 16000                 |
-| maxItemsPerTick        | Integer (Optional) | 0       | 64                    |
+| budgetPerTick          | Integer (Optional) | 1       | 20                    |
+| maxBudget              | Integer (Optional) | 1       | 40                    |
+| costPerItem            | Integer (Optional) | 1       | 5                     |
+| worldTickRate          | Integer (Optional) | 0       | 20                    |
 
 Create a new Level and return it.
 
@@ -178,7 +181,11 @@ Create a new Level and return it.
 be able to transfer in one tick.
 | maxCondenserCapacity   | Integer | MAX_INT  | The maximum amount of fluid, in millibuckets, that a condenser of this level should
 be able to store in its internal tank.
-| maxItemsPerTick        | Integer | MAX_INT  | The maximum number of items that a desublimator of this level should be able to transfer in one tick.
+| maxItemsPerTick        | Integer | MAX_INT  | The maximum number of items that a desublimator of this level should be able to transfer in one tick. Deprecated.
+| budgetPerTick          | Integer | MAX_INT  | The amount of budget each desublimator of this level should accumulate per tick.
+| maxBudget              | Integer | MAX_INT  | The maximum amount of budget a desublimator should be able to have stored at once.
+| costPerItem            | Integer | MAX_INT  | The amount of budget it costs a desublimator to transfer a single item.
+| 
 | index                  | Integer |          | Read Only. The current index of this level. |
 
 ## Pearl Reactions
@@ -249,3 +256,91 @@ Adds a color override for the given fluid.
 | fluid   | ILiquidStack       |               | `<liquid:xpjuice>` |
 
 Remove a color override for the given fluid.
+
+## Crop Behaviors
+
+Crop behaviors help add behaviors to Crop Augmented Desublimators, since
+they don't always get it right.
+
+### Add Simple Break
+
+`mods.wirelessutils.crop_behaviors.addBreak(priority, blocks);`
+
+| Name     | Type               | Default | Examples               |
+|----------|--------------------|---------|------------------------|
+| priority | Integer            |         | `0`                    |
+| blocks   | IItemStack[]       |         | `[<minecraft:dirt>, <minecraft:stone>]` |
+
+Add a simple behavior that breaks matching blocks, ignoring metadata.
+
+### Add Meta-Aware Break
+
+`mods.wirelessutils.crop_behaviors.addMetaBreak(priority, blocks);`
+
+| Name     | Type               | Default | Examples               |
+|----------|--------------------|---------|------------------------|
+| priority | Integer            |         | `0`                    |
+| blocks   | IItemStack[]       |         | `[<minecraft:dirt:1>, <minecraft:wool:3>]` |
+
+Add a simple behavior that breaks matching blocks, matching metadata.
+
+### Add Tall
+
+`mods.wirelessutils.crop_behaviors.addTall(priority, blocks, breakBottom);`
+
+| Name     | Type               | Default | Examples               |
+|----------|--------------------|---------|------------------------|
+| priority | Integer            |         | `0`                    |
+| blocks   | IItemStack[]       |         | `[<minecraft:dirt>, <minecraft:stone>]` |
+| breakBottom | Boolean         | `false` | `true`                 |
+
+Add a behavior that breaks a stack of matching blocks, ignoring metadata.
+If `breakBottom` is `true`, it will also break the block at the bottom
+of the stack, otherwise it leaves a single block.
+
+### Add Meta-Aware Tall
+
+`mods.wirelessutils.crop_behaviors.addMetaTall(priority, blocks, breakBottom);`
+
+| Name     | Type               | Default | Examples               |
+|----------|--------------------|---------|------------------------|
+| priority | Integer            |         | `0`                    |
+| blocks   | IItemStack[]       |         | `[<minecraft:dirt:1>, <minecraft:wool:3>]` |
+| breakBottom | Boolean         | `false` | `true`                 |
+
+Add a behavior that breaks a stack of matching blocks, matching metadata.
+If `breakBottom` is `true`, it will also break the block at the bottom
+of the stack, otherwise it leaves a single block.
+
+### Add Crop
+
+`mods.wirelessutils.crop_behaviors.addCrop(priority, blocks);`
+
+| Name     | Type               | Default | Examples               |
+|----------|--------------------|---------|------------------------|
+| priority | Integer            |         | `0`                    |
+| blocks   | IItemStack[]       |         | `[<minecraft:dirt>, <minecraft:stone>]` |
+
+Only works on crops that implement BlockCrop, and used by default on
+all such crops. This is only necessary to override a different crop
+behavior with the default.
+
+### Add Tall Crop
+
+`mods.wirelessutils.crop_behaviors.addTallCrop(priority, blocks, silkAll);`
+
+| Name     | Type               | Default | Examples               |
+|----------|--------------------|---------|------------------------|
+| priority | Integer            |         | `0`                    |
+| blocks   | IItemStack[]       |         | `[<minecraft:dirt>, <minecraft:stone>]` |
+| silkAll  | Boolean            | `false` | `true`                 |
+
+This is similar to the default handling of BlockCrop. However, this
+behavior checks the block above the crop. If it is another valid crop,
+then it will only harvest when that block is also fully mature.
+
+It checks up to 255 blocks up to make sure they are all fully mature,
+and when they are it harvests from the top down.
+
+If using silk-touch, and silk-touch interaction is enabled, only the
+bottom block will be interacted with unless `silkAll` is set to true.
