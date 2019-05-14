@@ -177,10 +177,8 @@ Create a new Level and return it.
 | craftingTPT            | Integer |          | Machines will add this number of crafting ticks per tick, to determine how long it takes before allowing an item to craft. |
 | baseEnergyPerOperation | Integer | MAX_INT  | The base amount of energy consumed in a machine's work operation. Does not apply to Chargers. Does not include extra energy consumed by distance or augmented operations.
 | maxEnergyCapacity      | Long    | MAX_LONG | The maximum amount of energy a machine of this level can store in its buffer. Does not apply to Chargers.
-| maxCondenserTransfer   | Integer | MAX_INT  | The maximum amount of fluid, in millibuckets, that a condenser of this level should
-be able to transfer in one tick.
-| maxCondenserCapacity   | Integer | MAX_INT  | The maximum amount of fluid, in millibuckets, that a condenser of this level should
-be able to store in its internal tank.
+| maxCondenserTransfer   | Integer | MAX_INT  | The maximum amount of fluid, in millibuckets, that a condenser of this level should be able to transfer in one tick.
+| maxCondenserCapacity   | Integer | MAX_INT  | The maximum amount of fluid, in millibuckets, that a condenser of this level should be able to store in its internal tank.
 | maxItemsPerTick        | Integer | MAX_INT  | The maximum number of items that a desublimator of this level should be able to transfer in one tick. Deprecated.
 | budgetPerTick          | Integer | MAX_INT  | The amount of budget each desublimator of this level should accumulate per tick.
 | maxBudget              | Integer | MAX_INT  | The maximum amount of budget a desublimator should be able to have stored at once.
@@ -344,3 +342,5 @@ and when they are it harvests from the top down.
 
 If using silk-touch, and silk-touch interaction is enabled, only the
 bottom block will be interacted with unless `silkAll` is set to true.
+
+
